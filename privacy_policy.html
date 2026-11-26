@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Privacy Policy — Testers Community</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --secondary: #0ea5e9;
+      --accent-soft: rgba(79, 70, 229, 0.08);
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-text: #b45309;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #090e1a;
+        --surface: #111827;
+        --surface-muted: #162032;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: #1e293b;
+        --primary: #6366f1;
+        --secondary: #38bdf8;
+        --accent-soft: rgba(99, 102, 241, 0.16);
+        --gold-soft: rgba(251, 191, 36, 0.15);
+        --gold-text: #fbbf24;
+        --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #4338ca 0%, #3b82f6 55%, #0ea5e9 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.25rem 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 280px;
+      height: 280px;
+      top: -110px;
+      right: -70px;
+    }
+
+    .hero::after {
+      width: 180px;
+      height: 180px;
+      bottom: -80px;
+      left: 8%;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 680px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1.25rem;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: -2.5rem auto 3rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .toc-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .toc-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .toc-links a:hover {
+      background: var(--accent-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-card h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 1rem 0 0.45rem;
+      color: var(--primary);
+    }
+
+    .section-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-card ul {
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .section-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .section-card li strong {
+      color: var(--text);
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--primary);
+      padding: 0.95rem 1.1rem;
+      border-radius: 0 12px 12px 0;
+      margin-top: 0.9rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .callout.gold {
+      background: var(--gold-soft);
+      border-left-color: #f59e0b;
+      color: var(--gold-text);
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .data-pill {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+
+    .data-pill strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    .data-pill span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      padding: 0 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .section-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">Legal &amp; Privacy</div>
+      <h1>Privacy Policy</h1>
+      <p>
+        How <strong>Testers Community</strong> (operated by <strong>SelvamApps</strong>) collects,
+        uses, stores, and protects your information when you use our mobile application and
+        developer testing community services.
+      </p>
+      <div class="meta-row">
+        <span><strong>Effective Date:</strong> November 25, 2026</span>
+        <span><strong>Last Updated:</strong> November 25, 2026</span>
+        <span><strong>App:</strong> Testers Community (Android)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="toc-card" aria-label="Table of contents">
+      <div class="toc-title">Quick Navigation</div>
+      <div class="toc-links">
+        <a href="#overview">1. Overview</a>
+        <a href="#data-collected">2. Data We Collect</a>
+        <a href="#how-we-use">3. How We Use Data</a>
+        <a href="#storage-security">4. Storage &amp; Security</a>
+        <a href="#third-party">5. Third-Party Links</a>
+        <a href="#retention-rights">6. Your Rights &amp; Deletion</a>
+        <a href="#children">7. Children's Privacy</a>
+        <a href="#changes">8. Policy Updates</a>
+        <a href="#contact">9. Contact Us</a>
+      </div>
+    </nav>
+
+    <section id="overview" class="section-card">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2>Overview &amp; Scope</h2>
+      </div>
+      <p>
+        Welcome to <strong>Testers Community</strong>. This Privacy Policy explains our practices
+        regarding personal and application-related data when you create an account, submit an
+        Android app for closed testing, join other developers' testing tracks, earn or spend
+        virtual community coins, or submit testing feedback.
+      </p>
+      <p>
+        By creating an account or using Testers Community, you agree to the collection and use of
+        information in accordance with this policy.
+      </p>
+    </section>
+
+    <section id="data-collected" class="section-card">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2>Information We Collect</h2>
+      </div>
+      <p>We collect only the information necessary to operate the mutual app-testing community:</p>
+
+      <div class="data-grid">
+        <div class="data-pill">
+          <strong>Account Information</strong>
+          <span>Full name, email address, securely hashed password, and generated user ID.</span>
+        </div>
+        <div class="data-pill">
+          <strong>Submitted App Details</strong>
+          <span>App title, package name, Play Store testing URL, icon URL, testing instructions, and tester/day targets.</span>
+        </div>
+        <div class="data-pill">
+          <strong>Testing &amp; Coin Activity</strong>
+          <span>Joined testing sessions, start/activity timestamps, coin balance, and promotional boost status.</span>
+        </div>
+        <div class="data-pill">
+          <strong>Tester Feedback</strong>
+          <span>Star ratings and written feedback comments submitted for tested applications.</span>
+        </div>
+      </div>
+
+      <h3>Local Device Storage</h3>
+      <p>
+        To provide fast startup and offline resilience, the app stores your authentication token,
+        user profile summary, coin balance, joined/boosted app IDs, cached app listings, and dynamic
+        app configuration locally on your device using Android <code>SharedPreferences</code>.
+      </p>
+    </section>
+
+    <section id="how-we-use" class="section-card">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2>How We Use Your Information</h2>
+      </div>
+      <ul>
+        <li><strong>Authentication &amp; Account Management:</strong> Verify your identity, maintain your session, and display your developer profile.</li>
+        <li><strong>Community App Discovery:</strong> Display submitted closed-testing apps to other community developers so they can opt in and test via Google Play.</li>
+        <li><strong>Virtual Coin Economy:</strong> Track and update coin balances when you test community apps, publish new apps, or activate Spotlight Boosts.</li>
+        <li><strong>Feedback Delivery:</strong> Record and associate testing ratings and feedback with the corresponding app.</li>
+        <li><strong>Service Integrity &amp; Security:</strong> Prevent duplicate session joins, abuse, spam, or fraudulent coin manipulation.</li>
+      </ul>
+      <div class="callout gold">
+        <strong>No Sale of Personal Data:</strong> We never sell, rent, or trade your email address,
+        account details, or personal information to third-party advertisers or data brokers.
+      </div>
+    </section>
+
+    <section id="storage-security" class="section-card">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2>Data Storage, Transmission &amp; Security</h2>
+      </div>
+      <ul>
+        <li><strong>Encrypted Transit:</strong> All communication between the app and our backend API is transmitted over HTTPS.</li>
+        <li><strong>Password Protection:</strong> Passwords are never stored in plain text. They are salted and hashed using SHA-256 before storage.</li>
+        <li><strong>Backend Infrastructure:</strong> Account records, app listings, testing sessions, and feedback are stored in our protected Google Sheets / Apps Script backend database with concurrency locking.</li>
+        <li><strong>Local Sign-Out:</strong> Signing out clears your locally stored session credentials and cached account preferences from your device.</li>
+      </ul>
+    </section>
+
+    <section id="third-party" class="section-card">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2>Third-Party Services &amp; External Links</h2>
+      </div>
+      <p>
+        Testers Community integrates with and links to external platforms that operate under their
+        own privacy policies:
+      </p>
+      <ul>
+        <li><strong>Google Play Store:</strong> Tapping "Join &amp; Install" or "Open App" redirects you to Google Play to opt in and download closed-testing builds.</li>
+        <li><strong>Community &amp; Social Channels:</strong> Optional marketing and sharing features open WhatsApp, Reddit (<code>r/AndroidClosedTesting</code>), or X (Twitter) using your device's browser or installed apps.</li>
+      </ul>
+      <p>
+        We are not responsible for the privacy practices or content of external websites or third-party
+        applications.
+      </p>
+    </section>
+
+    <section id="retention-rights" class="section-card">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h2>Data Retention, Your Rights &amp; Account Deletion</h2>
+      </div>
+      <p>
+        We retain your account and app-testing records for as long as your account remains active or
+        as needed to maintain community testing integrity.
+      </p>
+      <ul>
+        <li><strong>Access &amp; Correction:</strong> You may view your profile and coin balance inside the app and contact us to update inaccurate account details.</li>
+        <li><strong>Account &amp; Data Deletion:</strong> You can request permanent deletion of your account, submitted app listings, and associated personal data at any time by emailing us from your registered email address.</li>
+      </ul>
+      <div class="callout">
+        To request account or data deletion, email
+        <strong>selvamapps@gmail.com</strong> with the subject line
+        <em>"Account Deletion Request — Testers Community"</em> and include your registered email.
+        Requests are processed within 7 business days.
+      </div>
+    </section>
+
+    <section id="children" class="section-card">
+      <div class="section-header">
+        <span class="section-num">7</span>
+        <h2>Children's Privacy</h2>
+      </div>
+      <p>
+        Testers Community is designed for Android app developers and testers aged 13 and older
+        (or the minimum age required in your jurisdiction). We do not knowingly collect personal
+        information from children under 13. If you believe a child has provided us with personal
+        data, please contact us so we can promptly remove it.
+      </p>
+    </section>
+
+    <section id="changes" class="section-card">
+      <div class="section-header">
+        <span class="section-num">8</span>
+        <h2>Changes to This Privacy Policy</h2>
+      </div>
+      <p>
+        We may update this Privacy Policy from time to time to reflect app improvements, coin
+        economy updates, or legal requirements. When we make changes, we will update the
+        "Last Updated" date at the top of this page. Continued use of the app after changes take
+        effect constitutes acceptance of the revised policy.
+      </p>
+    </section>
+
+    <section id="contact" class="section-card">
+      <div class="section-header">
+        <span class="section-num">9</span>
+        <h2>Contact Us</h2>
+      </div>
+      <p>If you have any questions, concerns, or data requests regarding this Privacy Policy, please reach out:</p>
+      <ul>
+        <li><strong>Developer / Operator:</strong> SelvamApps</li>
+        <li><strong>Email:</strong> selvamapps@gmail.com</li>
+        <li><strong>X (Twitter):</strong> @SelvamApps</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 SelvamApps — Testers Community. All rights reserved.
+      &nbsp;&bull;&nbsp;
+      <a href="terms_and_conditions.html">Read Terms &amp; Conditions</a>
+    </p>
+  </footer>
+</body>
+</html>

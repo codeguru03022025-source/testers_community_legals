@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Terms &amp; Conditions — Testers Community</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --secondary: #0ea5e9;
+      --accent-soft: rgba(79, 70, 229, 0.08);
+      --warn-soft: rgba(239, 68, 68, 0.09);
+      --warn-text: #b91c1c;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-text: #b45309;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #090e1a;
+        --surface: #111827;
+        --surface-muted: #162032;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: #1e293b;
+        --primary: #6366f1;
+        --secondary: #38bdf8;
+        --accent-soft: rgba(99, 102, 241, 0.16);
+        --warn-soft: rgba(239, 68, 68, 0.16);
+        --warn-text: #fca5a5;
+        --gold-soft: rgba(251, 191, 36, 0.15);
+        --gold-text: #fbbf24;
+        --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #4338ca 0%, #3b82f6 55%, #0ea5e9 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.25rem 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 280px;
+      height: 280px;
+      top: -110px;
+      right: -70px;
+    }
+
+    .hero::after {
+      width: 180px;
+      height: 180px;
+      bottom: -80px;
+      left: 8%;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 680px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1.25rem;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: -2.5rem auto 3rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .toc-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .toc-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .toc-links a:hover {
+      background: var(--accent-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-card h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-card ul {
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .section-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .section-card li strong {
+      color: var(--text);
+    }
+
+    .economy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      margin: 0.85rem 0;
+    }
+
+    .economy-pill {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      text-align: center;
+    }
+
+    .economy-pill .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .economy-pill .lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--primary);
+      padding: 0.95rem 1.1rem;
+      border-radius: 0 12px 12px 0;
+      margin-top: 0.9rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .callout.gold {
+      background: var(--gold-soft);
+      border-left-color: #f59e0b;
+      color: var(--gold-text);
+    }
+
+    .callout.warn {
+      background: var(--warn-soft);
+      border-left-color: #ef4444;
+      color: var(--warn-text);
+    }
+
+    footer {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      padding: 0 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .section-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">User Agreement</div>
+      <h1>Terms &amp; Conditions</h1>
+      <p>
+        Rules, responsibilities, coin economy terms, and Google Play closed-testing guidelines
+        governing your use of <strong>Testers Community</strong> by <strong>SelvamApps</strong>.
+      </p>
+      <div class="meta-row">
+        <span><strong>Effective Date:</strong> November 25, 2026</span>
+        <span><strong>Last Updated:</strong> November 25, 2026</span>
+        <span><strong>Platform:</strong> Android &amp; Google Play Closed Testing</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="toc-card" aria-label="Table of contents">
+      <div class="toc-title">Quick Navigation</div>
+      <div class="toc-links">
+        <a href="#acceptance">1. Acceptance</a>
+        <a href="#eligibility">2. Eligibility &amp; Accounts</a>
+        <a href="#coin-economy">3. Virtual Coin Economy</a>
+        <a href="#publishing">4. App Submission Rules</a>
+        <a href="#testing-conduct">5. Tester Obligations</a>
+        <a href="#prohibited">6. Prohibited Conduct</a>
+        <a href="#ip">7. Intellectual Property</a>
+        <a href="#disclaimer">8. Disclaimers &amp; Liability</a>
+        <a href="#termination">9. Termination &amp; Contact</a>
+      </div>
+    </nav>
+
+    <section id="acceptance" class="section-card">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2>Acceptance of Terms</h2>
+      </div>
+      <p>
+        By downloading, registering for, or using <strong>Testers Community</strong> ("the App"),
+        you agree to be bound by these Terms &amp; Conditions and our
+        <a href="privacy_policy.html" style="color: var(--primary); font-weight: 700;">Privacy Policy</a>.
+        If you do not agree to these terms, please discontinue use of the App.
+      </p>
+    </section>
+
+    <section id="eligibility" class="section-card">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2>Eligibility &amp; Account Responsibilities</h2>
+      </div>
+      <ul>
+        <li>You must be at least 13 years old (or the age of digital consent in your country) to create an account.</li>
+        <li>You must provide accurate registration information and maintain only one active account per developer/tester.</li>
+        <li>You are responsible for safeguarding your login credentials and all activity conducted under your account.</li>
+      </ul>
+    </section>
+
+    <section id="coin-economy" class="section-card">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2>Virtual Coin Economy</h2>
+      </div>
+      <p>
+        Testers Community operates a reciprocal virtual coin system to ensure fair participation
+        between app publishers and testers. Default community rates (subject to dynamic updates in
+        the app) are:
+      </p>
+      <div class="economy-grid">
+        <div class="economy-pill">
+          <span class="val">+15 Coins</span>
+          <span class="lbl">Welcome Bonus</span>
+        </div>
+        <div class="economy-pill">
+          <span class="val">+5 / +7 Coins</span>
+          <span class="lbl">Per Tested App (Regular / Promoted)</span>
+        </div>
+        <div class="economy-pill">
+          <span class="val">30 Coins</span>
+          <span class="lbl">Publish an App</span>
+        </div>
+        <div class="economy-pill">
+          <span class="val">15 Coins</span>
+          <span class="lbl">Spotlight Boost</span>
+        </div>
+      </div>
+      <div class="callout gold">
+        <strong>No Monetary Value:</strong> Community coins are virtual in-app credits only. They
+        have no cash value, cannot be redeemed for money, and are non-transferable between accounts.
+        SelvamApps reserves the right to adjust coin values or revoke coins earned through abuse.
+      </div>
+    </section>
+
+    <section id="publishing" class="section-card">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2>App Submission &amp; Marketing Rules</h2>
+      </div>
+      <ul>
+        <li><strong>Ownership &amp; Authorization:</strong> You may only submit applications that you own or have explicit authorization to distribute for Google Play closed testing.</li>
+        <li><strong>Valid Testing Links:</strong> Submitted URLs must be legitimate Google Play Store or Play Closed Testing opt-in links matching the declared Android package name.</li>
+        <li><strong>Testing Requirements:</strong> Submissions must specify valid testing instructions, at least 20 required testers, and at least 14 testing days (or the current configured minimums).</li>
+        <li><strong>Safe Content:</strong> You must not submit malware, spyware, deceptive apps, illegal content, or apps violating Google Play Developer Program Policies.</li>
+      </ul>
+    </section>
+
+    <section id="testing-conduct" class="section-card">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2>Tester Conduct &amp; 14-Day Commitment</h2>
+      </div>
+      <ul>
+        <li>When you join a testing session, you agree to genuinely opt in via Google Play, install the app, keep it installed for the full testing period (typically 14 continuous days), and open/use it as instructed.</li>
+        <li>Feedback submitted through the app must be honest, constructive, and based on actual testing of the application.</li>
+        <li>Joining tests solely to farm coins and immediately uninstalling apps is considered abuse and may result in coin forfeiture or account suspension.</li>
+      </ul>
+      <div class="callout">
+        <strong>No Guarantee of Google Play Approval:</strong> Testers Community facilitates
+        connections between developers and testers, but SelvamApps does not guarantee Google Play
+        production access approval, as final review decisions belong solely to Google.
+      </div>
+    </section>
+
+    <section id="prohibited" class="section-card">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h2>Prohibited Activities</h2>
+      </div>
+      <p>Users are strictly prohibited from:</p>
+      <ul>
+        <li>Creating multiple/fake accounts, using bots, emulators, or automated scripts to farm coins or inflate tester counts.</li>
+        <li>Posting spam, abusive feedback, phishing links, or unrelated promotional content.</li>
+        <li>Attempting to bypass API controls, manipulate backend Google Sheets records, or reverse-engineer the service.</li>
+      </ul>
+      <div class="callout warn">
+        Violations of these rules may result in immediate removal of submitted apps, coin reset, or
+        permanent account termination without notice.
+      </div>
+    </section>
+
+    <section id="ip" class="section-card">
+      <div class="section-header">
+        <span class="section-num">7</span>
+        <h2>Intellectual Property</h2>
+      </div>
+      <p>
+        All rights, title, and interest in the Testers Community app, branding, UI design, and
+        backend code belong to <strong>SelvamApps</strong>. Developers retain full ownership and
+        intellectual property rights to the Android applications they submit for testing.
+      </p>
+    </section>
+
+    <section id="disclaimer" class="section-card">
+      <div class="section-header">
+        <span class="section-num">8</span>
+        <h2>Disclaimer of Warranties &amp; Limitation of Liability</h2>
+      </div>
+      <p>
+        The App is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis
+        without warranties of any kind. SelvamApps is not responsible for third-party apps installed
+        during closed testing, temporary service downtime, or any indirect or consequential damages
+        arising from your use of the platform.
+      </p>
+    </section>
+
+    <section id="termination" class="section-card">
+      <div class="section-header">
+        <span class="section-num">9</span>
+        <h2>Termination, Updates &amp; Contact</h2>
+      </div>
+      <p>
+        We reserve the right to modify these Terms &amp; Conditions at any time. Continued use of
+        the App after updates constitutes acceptance of the new terms.
+      </p>
+      <ul>
+        <li><strong>Operator:</strong> SelvamApps</li>
+        <li><strong>Support &amp; Legal Email:</strong> selvamapps@gmail.com</li>
+        <li><strong>X (Twitter):</strong> @SelvamApps</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 SelvamApps — Testers Community. All rights reserved.
+      &nbsp;&bull;&nbsp;
+      <a href="privacy_policy.html">Read Privacy Policy</a>
+    </p>
+  </footer>
+</body>
+</html>
